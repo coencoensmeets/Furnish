@@ -26,9 +26,6 @@ You find a listing on Funda. The floor plan is there, the photos are there, but 
 
 Furnish turns the floor plan into a 3D room and lets you try. The furniture is modelled in Blender at real dimensions so the fit is honest. The Claude assistant reads the layout and can rearrange it, place a piece you describe, or explain why the room is not working. Auto-style furnishes every room in one go so you have something to edit rather than an empty floor.
 
-> [!NOTE]
-> Floor plans must be saved locally first — Furnish reads them from your Downloads folder or from files you drop on the site. It does not fetch from Funda itself.
-
 ## A tour
 
 ### The floor plan to scale
@@ -69,11 +66,11 @@ This builds the site and serves it on `http://localhost:5180`. For live editing,
 
 2. Open `http://localhost:5180`.
 
-3. Click the house button, paste a Funda listing URL, and drop the floor plan PDF or saved HTML when it asks.
+3. Click the house button and paste a Funda listing URL. The server fetches the floor plans automatically; drop a saved PDF or page only if the automatic fetch does not work.
 
 ## Loading a house
 
-The server finds floor plans in your Downloads folder (a saved page or a brochure PDF), or accepts files dropped directly on the site.
+Paste a Funda link and the server fetches the floor plans directly. If it cannot reach them it falls back to your Downloads folder (a saved page or brochure PDF), or accepts files dropped on the site.
 
 Once the plans arrive it runs them through two steps:
 
