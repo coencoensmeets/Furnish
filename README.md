@@ -144,6 +144,15 @@ The config points at `interior_mcp.py` and passes the path to the live design fi
 | [The Claude assistant](#the-claude-assistant) | The MCP server, what tools it exposes, and how to connect a Claude Code session |
 | [Source layout](#source-layout) | What each file in `src/` and `tools/` does |
 
+**Detailed docs:**
+
+| Doc | What it covers |
+|---|---|
+| [docs/MCP.md](docs/MCP.md) | Every MCP tool — parameters, return values, walkability, locking, and the browser chat API |
+| [docs/BUILTINS.md](docs/BUILTINS.md) | Every built-in piece — sizes, options, and bathroom auto-fit |
+| [docs/DESIGN.md](docs/DESIGN.md) | Custom piece geometry — all part types, expressions, materials, and tips |
+| [docs/FURNITURE.md](docs/FURNITURE.md) | The full Blender → GLB → catalogue pipeline |
+
 ## Source layout
 
 | File | What it does |
