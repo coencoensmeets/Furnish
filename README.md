@@ -20,6 +20,10 @@
 
 <br>
 
+<img src="docs/readme/tour.gif" alt="A tour: floor plan overview, living room detail, evening lighting, walk-through mode" width="100%">
+
+<br>
+
 ## Why
 
 You find a listing on Funda. The floor plan is there, the photos are there, but nothing tells you whether your sofa fits in the living room or whether the bed will block the wardrobe door.
@@ -30,15 +34,33 @@ Furnish turns the floor plan into a 3D room and lets you try. The furniture is m
 
 ### The floor plan to scale
 
-The server reads the PDF or saved HTML from Downloads and turns it into a JSON floor plan — room boundaries, doors, windows, and wall openings. Every dimension comes from the plan itself. If the plans carry no written sizes it asks for the total floor area and estimates from there.
+The server reads the floor plans and turns them into a JSON floor plan — room boundaries, doors, windows, and wall openings. Every dimension comes from the plan itself. If the plans carry no written sizes it asks for the total floor area and estimates from there.
+
+<img src="docs/readme/overview.png" alt="Floor plan overview: all rooms furnished, cutaway view" width="100%">
 
 ### Drag, rotate, and colour
 
 Each piece of furniture snaps to its natural position: sofas and beds against walls, tables and rugs in the centre, lamps on the ceiling. Grab a corner to rotate. Click a colour swatch to repaint a material. The room holds the edit and you can undo anything.
 
+<img src="docs/readme/living.png" alt="Living room detail: sofa, fireplace, bookcase, rug" width="100%">
+
+### Evening light
+
+Switch to evening mode and the pendant lamps and wall lights come on. The room renders in warm lamp light against a dark background — a faster way to judge whether a space feels right than staring at a flat plan.
+
+<img src="docs/readme/evening.png" alt="Living room in evening light: lamps on, dark background" width="100%">
+
 ### Auto-style in one click
 
 **Auto-style** reads the room label — Living, Bedroom, Kitchen, Bathroom — and furnishes it with a full set of pieces sized to fit. It checks walkability as it goes and leaves clear paths in front of every door. The result is a starting point, not a final answer.
+
+<img src="docs/readme/bedroom.png" alt="Main bedroom auto-styled: wardrobe, bed, armchair, mirror" width="100%">
+
+### Walk through
+
+**Walk through** drops you into the room at eye level. Drag to look, W A S D to walk. It is the closest thing to standing in the flat before the viewing.
+
+<img src="docs/readme/walk.png" alt="Walk-through mode: first-person view of the living room" width="100%">
 
 ### Walkability
 
