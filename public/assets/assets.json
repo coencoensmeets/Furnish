@@ -1,0 +1,1608 @@
+{
+"assets": {
+"wall-sconce-brass-green-glass": {
+"name": "Wall sconce brass green glass",
+"min": [
+-0.143,
+-0.237,
+0.0
+],
+"max": [
+0.143,
+0.07,
+0.336
+],
+"lights": [
+[
+0.0,
+-0.16,
+0.2
+]
+],
+"tris": 4940
+},
+"velvet-sectional-rust": {
+"name": "Velvet sectional rust",
+"min": [
+-1.416,
+-0.067,
+-0.542
+],
+"max": [
+1.383,
+0.926,
+1.3
+],
+"lights": [],
+"tris": 15996
+},
+"tufted-sofa-green": {
+"name": "Tufted sofa green",
+"min": [
+-1.311,
+-0.141,
+-0.627
+],
+"max": [
+1.311,
+0.923,
+0.627
+],
+"lights": [],
+"tris": 15998
+},
+"pendant-sage-flower": {
+"name": "Pendant sage flower",
+"min": [
+-0.253,
+-0.873,
+-0.253
+],
+"max": [
+0.253,
+0.0,
+0.253
+],
+"lights": [
+[
+0.0,
+-0.74,
+-0.0
+]
+],
+"tris": 7060
+},
+"pendant-ruby-flower": {
+"name": "Pendant ruby flower",
+"min": [
+-0.253,
+-0.973,
+-0.253
+],
+"max": [
+0.253,
+0.0,
+0.253
+],
+"lights": [
+[
+0.0,
+-0.84,
+-0.0
+]
+],
+"tris": 7060
+},
+"pendant-green-pressed-glass": {
+"name": "Pendant green pressed glass",
+"min": [
+-0.227,
+-0.688,
+-0.22
+],
+"max": [
+0.227,
+0.0,
+0.22
+],
+"lights": [
+[
+0.0,
+-0.64,
+-0.0
+]
+],
+"tris": 7052
+},
+"pendant-amber-scalloped": {
+"name": "Pendant amber scalloped",
+"min": [
+-0.222,
+-0.737,
+-0.222
+],
+"max": [
+0.222,
+0.0,
+0.222
+],
+"lights": [
+[
+0.0,
+-0.64,
+-0.0
+]
+],
+"tris": 7052
+},
+"dining-chair-raspberry": {
+"name": "Dining chair raspberry",
+"min": [
+-0.297,
+-0.001,
+-0.294
+],
+"max": [
+0.299,
+0.969,
+0.29
+],
+"lights": [],
+"tris": 6998
+},
+"dining-chair-olive": {
+"name": "Dining chair olive",
+"min": [
+-0.297,
+-0.001,
+-0.294
+],
+"max": [
+0.299,
+0.969,
+0.29
+],
+"lights": [],
+"tris": 6998
+},
+"dining-chair-mustard": {
+"name": "Dining chair mustard",
+"min": [
+-0.297,
+-0.001,
+-0.294
+],
+"max": [
+0.299,
+0.969,
+0.29
+],
+"lights": [],
+"tris": 6998
+},
+"bentwood-counter-stool": {
+"name": "Bentwood counter stool",
+"min": [
+-0.217,
+-0.002,
+-0.217
+],
+"max": [
+0.217,
+0.973,
+0.217
+],
+"lights": [],
+"tris": 4100
+},
+"armchair-walnut-olive": {
+"name": "Armchair walnut olive",
+"min": [
+-0.348,
+-0.003,
+-0.535
+],
+"max": [
+0.348,
+0.928,
+0.37
+],
+"lights": [],
+"tris": 6994
+},
+"norlen-bed": {
+"name": "Norlen bed",
+"min": [
+-0.975,
+-0.002,
+-1.049
+],
+"max": [
+0.867,
+0.909,
+1.078
+],
+"lights": [
+[
+0.0,
+0.88,
+-0.993
+]
+],
+"tris": 16409
+},
+"window-nook-bench-160": {
+"name": "Window nook bench 160",
+"min": [
+-0.855,
+0.001,
+-0.321
+],
+"max": [
+0.856,
+0.967,
+0.275
+],
+"lights": [],
+"tris": 7078
+},
+"washstand-dresser": {
+"name": "Washstand dresser",
+"min": [
+-0.465,
+0.0,
+-0.265
+],
+"max": [
+0.465,
+1.071,
+0.285
+],
+"lights": [],
+"tris": 6996
+},
+"walk-in-shower-120x90": {
+"name": "Walk-in shower 120x90",
+"min": [
+-0.6,
+0.0,
+-0.527
+],
+"max": [
+0.61,
+2.1,
+0.45
+],
+"lights": [],
+"tris": 1448
+},
+"toilet": {
+"name": "Toilet",
+"min": [
+-0.2,
+0.0,
+-0.325
+],
+"max": [
+0.2,
+0.848,
+0.297
+],
+"lights": [],
+"tris": 7014
+},
+"round-walnut-coffee-table-90": {
+"name": "Round walnut coffee table 90",
+"min": [
+-0.45,
+0.0,
+-0.45
+],
+"max": [
+0.45,
+0.42,
+0.45
+],
+"lights": [],
+"tris": 3708
+},
+"round-oak-dining-table-120": {
+"name": "Round oak dining table 120",
+"min": [
+-0.6,
+0.0,
+-0.6
+],
+"max": [
+0.6,
+0.76,
+0.6
+],
+"lights": [],
+"tris": 4732
+},
+"potted-fiddle-leaf-fig": {
+"name": "Potted fiddle leaf fig",
+"min": [
+-0.231,
+0.0,
+-0.221
+],
+"max": [
+0.237,
+1.912,
+0.248
+],
+"lights": [],
+"tris": 7128
+},
+"open-oak-shelf-100": {
+"name": "Open oak shelf 100",
+"min": [
+-0.5,
+-0.2,
+-0.12
+],
+"max": [
+0.5,
+0.215,
+0.19
+],
+"lights": [],
+"tris": 7071
+},
+"oak-bookcase-100": {
+"name": "Oak bookcase 100",
+"min": [
+-0.5,
+0.0,
+-0.165
+],
+"max": [
+0.5,
+1.9,
+0.165
+],
+"lights": [],
+"tris": 7102
+},
+"kitchen-tall-cupboard-60": {
+"name": "Kitchen tall cupboard 60",
+"min": [
+-0.31,
+0.0,
+-0.3
+],
+"max": [
+0.31,
+2.25,
+0.331
+],
+"lights": [],
+"tris": 1780
+},
+"kitchen-sink-unit-80": {
+"name": "Kitchen sink unit 80",
+"min": [
+-0.4,
+0.0,
+-0.315
+],
+"max": [
+0.4,
+1.162,
+0.331
+],
+"lights": [],
+"tris": 2648
+},
+"kitchen-base-cabinet-60-drawers": {
+"name": "Kitchen base cabinet 60 drawers",
+"min": [
+-0.3,
+0.0,
+-0.3
+],
+"max": [
+0.3,
+0.9,
+0.331
+],
+"lights": [],
+"tris": 2604
+},
+"kitchen-base-cabinet-60": {
+"name": "Kitchen base cabinet 60",
+"min": [
+-0.3,
+0.0,
+-0.3
+],
+"max": [
+0.3,
+0.9,
+0.331
+],
+"lights": [],
+"tris": 956
+},
+"interior-door-with-coloured-glass": {
+"name": "Interior door with coloured glass",
+"min": [
+-0.485,
+0.0,
+-0.084
+],
+"max": [
+0.485,
+2.18,
+0.084
+],
+"lights": [],
+"tris": 1632
+},
+"flatweave-rug-200x300": {
+"name": "Flatweave rug 200x300",
+"min": [
+-1.5,
+0.0,
+-1.0
+],
+"max": [
+1.5,
+0.008,
+1.0
+],
+"lights": [],
+"tris": 108
+},
+"dog-crate-side-table-boxer": {
+"name": "Dog crate side table (boxer)",
+"min": [
+-0.544,
+0.0,
+-0.355
+],
+"max": [
+0.544,
+0.78,
+0.386
+],
+"lights": [],
+"tris": 7074
+},
+"desk-for-two-200": {
+"name": "Desk for two 200",
+"min": [
+-1.0,
+0.0,
+-0.35
+],
+"max": [
+1.0,
+0.755,
+0.35
+],
+"lights": [],
+"tris": 3024
+},
+"column-radiator-60": {
+"name": "Column radiator 60",
+"min": [
+-0.3,
+0.0,
+-0.037
+],
+"max": [
+0.37,
+0.73,
+0.037
+],
+"lights": [],
+"tris": 3564
+},
+"built-in-wardrobe-120": {
+"name": "Built-in wardrobe 120",
+"min": [
+-0.6,
+0.0,
+-0.3
+],
+"max": [
+0.6,
+2.415,
+0.341
+],
+"lights": [],
+"tris": 2740
+},
+"arched-mirror": {
+"name": "Arched mirror",
+"min": [
+-0.3,
+0.0,
+-0.0
+],
+"max": [
+0.3,
+0.95,
+0.029
+],
+"lights": [],
+"tris": 704
+},
+"table-lamp": {
+"name": "Table lamp",
+"min": [
+-0.149,
+0.0,
+-0.149
+],
+"max": [
+0.149,
+0.412,
+0.149
+],
+"lights": [
+[
+0.0,
+0.302,
+-0.0
+]
+],
+"tris": 5648
+},
+"flower-vase": {
+"name": "Flower vase",
+"min": [
+-0.133,
+0.002,
+-0.128
+],
+"max": [
+0.134,
+0.47,
+0.131
+],
+"lights": [],
+"tris": 6993
+},
+"terracotta-vase": {
+"name": "Terracotta vase",
+"min": [
+-0.051,
+0.002,
+-0.051
+],
+"max": [
+0.051,
+0.199,
+0.051
+],
+"lights": [],
+"tris": 2560
+},
+"basket": {
+"name": "Basket",
+"min": [
+-0.177,
+0.0,
+-0.147
+],
+"max": [
+0.177,
+0.225,
+0.147
+],
+"lights": [],
+"tris": 228
+},
+"pouf": {
+"name": "Pouf",
+"min": [
+-0.321,
+-0.059,
+-0.322
+],
+"max": [
+0.323,
+0.418,
+0.322
+],
+"lights": [],
+"tris": 3888
+},
+"floor-cushions": {
+"name": "Floor cushions",
+"min": [
+-1.018,
+-0.011,
+-0.456
+],
+"max": [
+1.037,
+0.679,
+0.457
+],
+"lights": [],
+"tris": 6998
+},
+"sheepskin": {
+"name": "Sheepskin",
+"min": [
+-0.732,
+-0.023,
+-0.486
+],
+"max": [
+0.726,
+0.066,
+0.488
+],
+"lights": [],
+"tris": 5808
+},
+"blanket-chest": {
+"name": "Blanket chest",
+"min": [
+-0.504,
+0.01,
+-0.21
+],
+"max": [
+0.505,
+0.506,
+0.209
+],
+"lights": [],
+"tris": 2460
+},
+"side-table": {
+"name": "Side table",
+"min": [
+-0.24,
+0.0,
+-0.24
+],
+"max": [
+0.24,
+0.49,
+0.24
+],
+"lights": [],
+"tris": 664
+},
+"shoe-bench": {
+"name": "Shoe bench",
+"min": [
+-0.461,
+0.0,
+-0.16
+],
+"max": [
+0.462,
+0.521,
+0.16
+],
+"lights": [],
+"tris": 3132
+},
+"hook-rail": {
+"name": "Hook rail",
+"min": [
+-0.5,
+-0.616,
+-0.0
+],
+"max": [
+0.5,
+0.045,
+0.126
+],
+"lights": [],
+"tris": 3116
+},
+"washing-machine": {
+"name": "Washing machine",
+"min": [
+-0.31,
+0.01,
+-0.305
+],
+"max": [
+0.31,
+0.915,
+0.326
+],
+"lights": [],
+"tris": 976
+},
+"freestanding-bath": {
+"name": "Freestanding bath",
+"min": [
+-0.819,
+0.0,
+-0.459
+],
+"max": [
+0.819,
+0.911,
+0.41
+],
+"lights": [],
+"tris": 7120
+},
+"sideboard-with-record-player": {
+"name": "Sideboard with record player",
+"min": [
+-0.68,
+0.0,
+-0.18
+],
+"max": [
+0.68,
+0.765,
+0.215
+],
+"lights": [],
+"tris": 2244
+},
+"fireplace": {
+"name": "Fireplace",
+"min": [
+-0.73,
+0.0,
+-0.0
+],
+"max": [
+0.73,
+1.118,
+0.4
+],
+"lights": [],
+"tris": 4604
+},
+"painting-wide-florals": {
+"name": "Painting, wide florals",
+"min": [
+-0.785,
+-0.515,
+-0.0
+],
+"max": [
+0.785,
+0.515,
+0.04
+],
+"lights": [],
+"tris": 440
+},
+"painting-florals-on-sage": {
+"name": "Painting, florals on sage",
+"min": [
+-0.345,
+-0.465,
+-0.0
+],
+"max": [
+0.345,
+0.465,
+0.04
+],
+"lights": [],
+"tris": 440
+},
+"painting-florals-on-clay": {
+"name": "Painting, florals on clay",
+"min": [
+-0.335,
+-0.455,
+-0.0
+],
+"max": [
+0.335,
+0.455,
+0.04
+],
+"lights": [],
+"tris": 440
+},
+"frame-tv-art-mode": {
+"name": "Frame TV (art mode)",
+"min": [
+-0.56,
+-0.335,
+-0.0
+],
+"max": [
+0.56,
+0.335,
+0.04
+],
+"lights": [],
+"tris": 440
+},
+"easel-tv-art-mode": {
+"name": "Easel TV (art mode)",
+"min": [
+-0.56,
+-0.019,
+-0.301
+],
+"max": [
+0.56,
+1.723,
+0.09
+],
+"lights": [],
+"tris": 872
+},
+"desk-setup": {
+"name": "Desk setup",
+"min": [
+-0.746,
+0.0,
+-0.265
+],
+"max": [
+0.61,
+0.52,
+0.195
+],
+"lights": [],
+"tris": 564
+},
+"wine-rack": {
+"name": "Wine rack",
+"min": [
+-0.51,
+0.0,
+-0.14
+],
+"max": [
+0.51,
+1.02,
+0.145
+],
+"lights": [],
+"tris": 3152
+},
+"flatweave-runner": {
+"name": "Flatweave runner",
+"min": [
+-0.35,
+0.0,
+-1.2
+],
+"max": [
+0.35,
+0.01,
+1.2
+],
+"lights": [],
+"tris": 108
+}
+},
+"materials": {
+"Walnut solid (grain Z)": {
+"c": "543827",
+"r": 0.4,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Aged brass": {
+"c": "cbae77",
+"r": 0.5,
+"m": 1.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Green faceted glass": {
+"c": "b3dabc",
+"r": 0.25,
+"m": 0.0,
+"t": 1.0,
+"e": 0.0,
+"img": null
+},
+"Warm bulb": {
+"c": "ffce95",
+"r": 0.5,
+"m": 0.0,
+"t": 0.0,
+"e": 12.0,
+"img": null
+},
+"Rust velvet": {
+"c": "954e31",
+"r": 0.85,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Cream boucle": {
+"c": "e5ddce",
+"r": 0.95,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Ochre velvet": {
+"c": "b28d41",
+"r": 0.85,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Avocado fabric": {
+"c": "a2ad73",
+"r": 0.95,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Brown fabric cord": {
+"c": "453527",
+"r": 0.8,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Sage glass": {
+"c": "b3ceb3",
+"r": 0.15,
+"m": 0.0,
+"t": 1.0,
+"e": 0.0,
+"img": null
+},
+"Ruby glass": {
+"c": "c43050",
+"r": 0.12,
+"m": 0.0,
+"t": 1.0,
+"e": 0.0,
+"img": null
+},
+"Green pressed glass": {
+"c": "a0cb7c",
+"r": 0.06,
+"m": 0.0,
+"t": 1.0,
+"e": 0.0,
+"img": null
+},
+"Amber glass": {
+"c": "edb359",
+"r": 0.08,
+"m": 0.0,
+"t": 1.0,
+"e": 0.0,
+"img": null
+},
+"raspberry velvet": {
+"c": "823041",
+"r": 0.85,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"olive velvet": {
+"c": "5c6641",
+"r": 0.85,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"mustard velvet": {
+"c": "ba913c",
+"r": 0.85,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Seat stained": {
+"c": "4c3323",
+"r": 0.4,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Bentwood stained": {
+"c": "4a3122",
+"r": 0.4,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Walnut solid (grain Y)": {
+"c": "543827",
+"r": 0.4,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Olive wool": {
+"c": "60633c",
+"r": 0.85,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Rust kilim": {
+"c": "8d5435",
+"r": 0.85,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Walnut veneer (grain X)": {
+"c": "bcbcbc",
+"r": 0.38,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"LED 3000K": {
+"c": "ffe1b3",
+"r": 0.4,
+"m": 0.0,
+"t": 0.0,
+"e": 25.0,
+"img": null
+},
+"Walnut veneer (grain Y)": {
+"c": "bcbcbc",
+"r": 0.38,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Black leg": {
+"c": "1d1d1d",
+"r": 0.45,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Linen sheet": {
+"c": "ada6a6",
+"r": 0.9,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"STRANDLUMMER duvet cover": {
+"c": "e7e7e7",
+"r": 0.85,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": "strandlummer-duvet-cover.png",
+"uv": [
+0.75,
+0.75
+]
+},
+"Blush pillowcase": {
+"c": "ddc5c0",
+"r": 0.6,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"STRANDLUMMER pillowcase": {
+"c": "e7e7e7",
+"r": 0.85,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": "strandlummer-pillowcase.png",
+"uv": [
+0.550000011920929,
+0.550000011920929
+]
+},
+"Coral bobble cushion": {
+"c": "e18d74",
+"r": 0.95,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Brown teddy fleece": {
+"c": "583f2d",
+"r": 1.0,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Sage paint": {
+"c": "86937c",
+"r": 0.55,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Honey oak": {
+"c": "7b543c",
+"r": 0.4,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Walnut solid (grain X)": {
+"c": "543827",
+"r": 0.4,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"White ceramic": {
+"c": "efedea",
+"r": 0.08,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Zellige green tiles (wall XZ)": {
+"c": "e7e7e7",
+"r": 0.08,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Zellige green tiles (wall YZ)": {
+"c": "e7e7e7",
+"r": 0.08,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Terracotta floor tiles": {
+"c": "e7e7e7",
+"r": 0.08,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Niche shadow": {
+"c": "3f503f",
+"r": 0.3,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Clear glass": {
+"c": "f9fcf9",
+"r": 0.02,
+"m": 0.0,
+"t": 1.0,
+"e": 0.0,
+"img": null
+},
+"Honey oak (grain Z)": {
+"c": "7b543c",
+"r": 0.4,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Terracotta pot": {
+"c": "ad6c4b",
+"r": 0.85,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Soil": {
+"c": "302721",
+"r": 1.0,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Bark": {
+"c": "594b38",
+"r": 0.8,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Leaf green": {
+"c": "3f6538",
+"r": 0.45,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Cream glaze": {
+"c": "e1d7c4",
+"r": 0.15,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Amber glass jar": {
+"c": "e7bc7c",
+"r": 0.05,
+"m": 0.0,
+"t": 1.0,
+"e": 0.0,
+"img": null
+},
+"Book (0.3, 0.1, 0.05)": {
+"c": "cbc4b3",
+"r": 0.7,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Book (0.12, 0.16, 0.1)": {
+"c": "616f59",
+"r": 0.7,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Book (0.55, 0.42, 0.2)": {
+"c": "505976",
+"r": 0.7,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Book (0.08, 0.1, 0.18)": {
+"c": "616f59",
+"r": 0.7,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Book (0.6, 0.55, 0.45)": {
+"c": "616f59",
+"r": 0.7,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Book (0.35, 0.18, 0.1)": {
+"c": "c4ad7c",
+"r": 0.7,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Deep olive paint": {
+"c": "59614b",
+"r": 0.55,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Cream paint": {
+"c": "e7dfce",
+"r": 0.6,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Door glass (0.55, 0.03, 0.08)": {
+"c": "c43050",
+"r": 0.25,
+"m": 0.0,
+"t": 1.0,
+"e": 0.0,
+"img": null
+},
+"Door glass (0.85, 0.85, 0.8)": {
+"c": "edede7",
+"r": 0.25,
+"m": 0.0,
+"t": 1.0,
+"e": 0.0,
+"img": null
+},
+"Door glass (0.8, 0.5, 0.1)": {
+"c": "e7bc59",
+"r": 0.25,
+"m": 0.0,
+"t": 1.0,
+"e": 0.0,
+"img": null
+},
+"Door glass (0.75, 0.7, 0.55)": {
+"c": "e1dac4",
+"r": 0.25,
+"m": 0.0,
+"t": 1.0,
+"e": 0.0,
+"img": null
+},
+"Door glass (0.3, 0.55, 0.25)": {
+"c": "95c489",
+"r": 0.25,
+"m": 0.0,
+"t": 1.0,
+"e": 0.0,
+"img": null
+},
+"Flatweave rug": {
+"c": "aa948e",
+"r": 1.0,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Black metal": {
+"c": "272727",
+"r": 0.45,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Radiator paint": {
+"c": "59614b",
+"r": 0.4,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Mirror": {
+"c": "f3f3f3",
+"r": 0.02,
+"m": 1.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Glaze green": {
+"c": "597355",
+"r": 0.15,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Shade (0.75, 0.42, 0.16)": {
+"c": "e1ad6f",
+"r": 0.8,
+"m": 0.0,
+"t": 0.35,
+"e": 0.5,
+"img": null
+},
+"Deco raspberry": {
+"c": "8d2d47",
+"r": 0.85,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Deco ochre": {
+"c": "b28d41",
+"r": 0.85,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Lilac": {
+"c": "a693c4",
+"r": 0.8,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Basket": {
+"c": "ad895d",
+"r": 0.9,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Basket dark": {
+"c": "594530",
+"r": 1.0,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Deco olive": {
+"c": "60633c",
+"r": 0.85,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Deco rust": {
+"c": "954e31",
+"r": 0.85,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Deco cream": {
+"c": "e5ddce",
+"r": 0.95,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Appliance cream": {
+"c": "e5dfd4",
+"r": 0.3,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Honey oak (grain Y)": {
+"c": "7b543c",
+"r": 0.4,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Zellige green tiles": {
+"c": "e7e7e7",
+"r": 0.08,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Soot": {
+"c": "1d1918",
+"r": 0.9,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Hearth tile": {
+"c": "95593f",
+"r": 0.5,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Fire": {
+"c": "ffa245",
+"r": 0.5,
+"m": 0.0,
+"t": 0.0,
+"e": 14.0,
+"img": null
+},
+"Art floral_wide.png": {
+"c": "e7e7e7",
+"r": 0.6,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": "art-floral-wide-png.png",
+"uv": [
+0.6666666865348816,
+1.0416666269302368
+]
+},
+"Art floral_sage.png": {
+"c": "e7e7e7",
+"r": 0.6,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": "art-floral-sage-png.png",
+"uv": [
+1.6129032373428345,
+1.1627906560897827
+]
+},
+"Art floral_clay.png": {
+"c": "e7e7e7",
+"r": 0.6,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": "art-floral-clay-png.png",
+"uv": [
+1.6666666269302368,
+1.1904761791229248
+]
+},
+"Art landscape.png": {
+"c": "e7e7e7",
+"r": 0.6,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": "art-landscape-png.png",
+"uv": [
+0.9523809552192688,
+1.6666666269302368
+]
+},
+"Screen picture": {
+"c": "6f6c61",
+"r": 0.3,
+"m": 0.0,
+"t": 0.0,
+"e": 0.25,
+"img": null
+},
+"Aluminium": {
+"c": "b3b1ad",
+"r": 0.35,
+"m": 0.8,
+"t": 0.0,
+"e": 0.0,
+"img": null
+},
+"Bottle glass": {
+"c": "273f27",
+"r": 0.1,
+"m": 0.0,
+"t": 0.0,
+"e": 0.0,
+"img": null
+}
+}
+}

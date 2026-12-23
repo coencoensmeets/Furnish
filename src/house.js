@@ -1,0 +1,57 @@
+import * as THREE from 'three'; import { Geo } from './geo.js'; import { mat } from './materials.js'; import { PANELS, drawPanelling, freeRects } from './panelling.js';
+const V3 = (x, h, y) => new THREE.Vector3(x, h, -y);   // plan (x, y) + height → world
+export const DEF = { panel: { style: 'none', color: '#8e9a7b' }, fin: { kind: 'lime', color: '#ede3d0' }, floor: { kind: 'planks', color: '#c08a5a' } };
+export const sill = o => o.y0 ?? (o.kind === 'door' ? 0 : .9);
+export const inPoly = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
+const shape = (o, holes = []) => { const s = new THREE.Shape(o.map(p => new THREE.Vector2(...p))); s.holes = holes.map(h => new THREE.Path(h.map(p => new THREE.Vector2(...p)))); return s; };
+export class House {
+  constructor(data, scene, doorFactory) {
+    this.d = data; this.root = new THREE.Group(); scene.add(this.root); this.floors = data.floors.map((f, i) => this.shell(f, i, doorFactory)); this.ground = Math.max(0, data.floors.findIndex(f => f.level === 0 && f.label !== 'Shed')); this.show(this.ground);
+  }
+  shell(f, i, doorFactory) {
+    const G = new THREE.Group(), H = f.height, F = { G, f, H, rooms: [], ops: [], solid: new THREE.Group(), stub: new THREE.Group(), ceil: new THREE.Group() }; this.root.add(G); G.add(F.solid, F.stub, F.ceil);
+    const flat = (o, h0, h1, m, holes, to) => { const g = new THREE.ExtrudeGeometry(shape(o, holes), { depth: h1 - h0, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, h0, 0); const q = new THREE.Mesh(g, m); q.castShadow = q.receiveShadow = true; to.add(q); return q; };
+    const W = mat('paint', '#e9dfcc'), S = mat('paint', '#f5f1e8'); flat(f.footprint, -.16, -.004, mat('paint', '#d9cfbc'), Object.values(f.holes || {}), G);
+    for (const w of f.walls) { flat(w.outer, 0, H, W, w.holes, F.solid); flat(w.outer, 0, .1, S, w.holes, F.stub); }
+    f.openings.forEach((o, k) => { const [a, b, c, d] = o.quad, mid = [0, 1].map(j => (a[j] + b[j] + c[j] + d[j]) / 4), w = Math.hypot(c[0] - b[0], c[1] - b[1]), t = Math.hypot(b[0] - a[0], b[1] - a[1]), ang = Math.atan2(c[1] - b[1], c[0] - b[0]);
+      const y0 = sill(o), y1 = 2.1; flat(o.quad, y1, H, W, [], F.solid); if (y0) { flat(o.quad, 0, y0, W, [], F.solid); flat(o.quad, 0, .1, S, [], F.stub); } else flat(o.quad, 0, .012, mat('wood', '#8a5f3c'), [], G);
+      const g = new THREE.Group(); g.position.copy(V3(mid[0], 0, mid[1])); g.rotation.y = ang; G.add(g); if (o.kind === 'door') doorFactory(g, w); else if (y0) g.add(this.window(w, t, y0, y1, o)); F.ops.push({ g, o, k, mid, w, edges: [] }); });
+    f.rooms.forEach((r, j) => { const R = { r, i, j, key: i + ':' + j, G: new THREE.Group(), edges: [] }; G.add(R.G); let gid = -1, prev = null;
+      r.edges.forEach((e, n) => { const dx = e.b[0] - e.a[0], dy = e.b[1] - e.a[1], L = Math.hypot(dx, dy), ang = Math.atan2(dy, dx); const turn = prev === null ? 9 : Math.abs(((ang - prev + 3 * Math.PI) % (2 * Math.PI)) - Math.PI); if (turn > .12) gid++; prev = ang;
+        // local x runs b→a, so that seen from inside the room x goes right and z comes towards you
+        const nx = -dy / L, ny = dx / L, gaps = e.cuts.map(([lo, hi, oi]) => { F.ops[oi].edges.push([j, n]); const o = f.openings[oi]; return { x0: L - hi, x1: L - lo, y0: sill(o), y1: 2.1 }; }); R.edges.push({ ...e, L, n: [nx, ny], t: [-dx / L, -dy / L], gaps, gid, G: null, i, j, k: n, ry: Math.atan2(nx, -ny) }); });
+      const m = R.edges.at(-1), z = R.edges[0]; if (m && z && m.gid !== z.gid && Math.abs(((m.ry - z.ry + 3 * Math.PI) % (2 * Math.PI)) - Math.PI) < .12) { const old = m.gid; R.edges.forEach(e => { if (e.gid === old) e.gid = 0; }); }
+      const cg = new THREE.ShapeGeometry(shape(r.poly)); cg.rotateX(Math.PI / 2); cg.scale(1, 1, -1); cg.computeVertexNormals(); const c = new THREE.Mesh(cg, mat('paint', '#f3ecdf', { side: 1 })); c.position.y = H - .005; F.ceil.add(c); F.rooms.push(R); });
+    for (const s of f.stairs || []) G.add(this.stairs(s)); for (const s of f.rail || []) G.add(this.rail(s)); return F;
+  }
+  window(w, t, y0, y1, o) { const g = new Geo(), f = .055, a = -w / 2, z = .04; g.box('w', a, a + f, y0, y1, -z, z, { back: true }); g.box('w', -a - f, -a, y0, y1, -z, z, { back: true }); for (const [p, q] of [[y0, y0 + f], [y1 - f, y1], [1.7, 1.735]]) g.box('w', a + f, -a - f, p, q, -z, z, { back: true, grain: 'x' }); g.box('w', -.016, .016, y0 + f, 1.7, -z, z, { back: true }); g.box('g', a + f, -a - f, y0 + f, 1.7, -.003, .003, { ch: 0, back: true }); const n = 4, W = (w - 2 * f) / n; for (let i = 0; i < n; i++) { g.box('c' + i, a + f + W * i, a + f + W * (i + 1), 1.735, y1 - f, -.003, .003, { ch: 0, back: true }); if (i) g.box('w', a + f + W * i - .007, a + f + W * i + .007, 1.735, y1 - f, -.012, .012, { back: true }); } g.box('w', a - .03, -a + .03, y0 - .015, y0 + .012, -t / 2 - .03, t / 2 + .03, { back: true, grain: 'x' });
+    const C = ['#b3303f', '#d99a35', '#6fa35c', '#e4d7a8']; return g.build(s => s === 'w' ? mat('wood', '#a8744a') : s === 'g' ? mat('glass', '#dfeaf0') : mat('glass', C[+s[1]])); }
+  stairs(s) { const g = new Geo(), w = s.w / 2; for (let i = 0; i < s.n; i++) { const y = s.rise * (i + 1), z = -s.run * i; g.box('t', -w, w, y - .035, y, z - s.run - .01, z + .015, { grain: 'x' }); g.box('r', -w, w, y - s.rise, y - .035, z - .016, z, { ch: 0 }); if (s.runner) { g.box('c', -w * .62, w * .62, y, y + .008, z - s.run, z + .022, { ch: .004 }); g.box('c', -w * .62, w * .62, y - s.rise, y - .036, z, z + .008, { ch: 0 }); g.box('m', -w * .68, w * .68, y - s.rise + .008, y - s.rise + .018, z + .008, z + .018); } } const G = g.build(k => ({ t: mat('wood', '#b98252'), r: mat('paint', '#ede3d0'), c: mat('fabric', '#a4553c'), m: mat('metal', '#b98d48') })[k]); G.position.copy(V3(s.x, 0, s.y)); G.rotation.y = s.r * Math.PI / 180; return G; }
+  rail(s) { const g = new Geo(), L = s.y1 - s.y0, n = Math.round(L / .13); for (let i = 0; i <= n; i++) g.box('p', -.014, .014, .08, .87, -L * i / n - .014, -L * i / n + .014, { back: true }); g.box('w', -.03, .03, .87, .915, -L - .03, .03, { back: true, grain: 'x' }); g.box('p', -.02, .02, 0, .09, -L, 0, { back: true }); g.box('w', -.04, .04, 0, 1, -L - .08, -L, { back: true }); const G = g.build(k => k === 'w' ? mat('wood', '#b98252') : mat('paint', '#8e9a7b')); G.position.copy(V3(s.x, 0, s.y0)); return G; }
+  cfg(room, design, gid) { const c = design.rooms[room.key] || {}, b = { panel: { ...DEF.panel, ...c.panel }, fin: { ...DEF.fin, ...c.fin }, floor: { ...DEF.floor, ...c.floor } }, o = gid != null && c.w?.[gid]; return o ? { ...b, panel: { ...b.panel, ...o.panel }, fin: { ...b.fin, ...o.fin } } : b; }
+  buildRoom(i, j, design) {
+    const F = this.floors[i], R = F.rooms[j], H = F.H - .006; R.G.traverse(o => o.geometry?.dispose()); R.G.clear();
+    const fl = this.cfg(R, design).floor, g = new THREE.ShapeGeometry(shape(R.r.poly, F.f.holes?.[j] ? [F.f.holes[j]] : [])); { const p = g.attributes.position, u = g.attributes.uv; for (let k = 0; k < p.count; k++) u.setXY(k, p.getY(k), p.getX(k)); } g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, mat(fl.kind, fl.color)); m.position.y = .008; m.receiveShadow = true; m.userData = { surf: 'floor', i, j }; R.G.add(m); R.floor = m;
+    for (const e of R.edges) { const c = this.cfg(R, design, e.gid), P = PANELS[c.panel.style] || PANELS.none, G = new Geo(), h = P.draw ? Math.min(c.panel.h ?? P.h, H) : 0;
+      const low = h ? freeRects(e.L, h, e.gaps) : []; for (const [a, b, y0, y1] of low) G.quad('panel', [a, y0, 0], [b, y0, 0], [b, y1, 0], [a, y1, 0], [a, y0, b, y0, b, y1, a, y1]);
+      for (const [a, b, y0, y1] of freeRects(e.L, H, e.gaps)) { const y = Math.max(y0, h); if (y1 > y + .003) G.quad('fin', [a, y, 0], [b, y, 0], [b, y1, 0], [a, y1, 0], [a, y, b, y, b, y1, a, y1]); if (!h && y0 === 0) G.box('fin2', a, b, 0, .11, 0, .014, { ch: .006 }); }
+      if (h) drawPanelling(G, e.L, H, e.gaps, { ...c.panel, h }); G.quad('cap', [0, H, 0], [e.L, H, 0], [e.L, H, -.1], [0, H, -.1]);
+      e.G = G.build(s => s === 'panel' ? mat(P.wood ? 'wood' : 'paint', P.wood && c.panel.color === DEF.panel.color ? '#b98252' : c.panel.color) : s === 'fin' ? mat(c.fin.kind, c.fin.color) : s === 'fin2' ? mat('paint', ['lime', 'paint'].includes(c.fin.kind) ? c.fin.color : '#ede3d0') : mat('paint', '#ffffff'), { surf: 'wall', i, j, k: e.k });
+      e.G.children.forEach(q => { if (q.userData.slot === 'cap') e.cap = q; if (q.userData.slot !== 'panel') q.castShadow = false; }); e.G.position.copy(V3(e.b[0], 0, e.b[1])); e.G.rotation.y = e.ry; R.G.add(e.G); }
+  }
+  buildAll(design) { this.floors.forEach((F, i) => F.rooms.forEach((_, j) => this.buildRoom(i, j, design))); }
+  show(i) { this.cur = i; this.floors.forEach((F, k) => F.G.visible = k === i); }
+  /** mode: cut (walls between you and the room drop away) | up | down | walk */
+  visibility(mode, cam, focus) {
+    const F = this.floors[this.cur], full = mode === 'up' || mode === 'walk'; F.solid.visible = full; F.stub.visible = !full; F.ceil.visible = mode === 'walk'; let sig = mode + this.cur;
+    for (const R of F.rooms) for (const e of R.edges) { const f = (cam.x - e.a[0]) * e.n[0] + (-cam.z - e.a[1]) * e.n[1] > 0; e.vis = full || (mode === 'cut' && f && (focus == null || focus === R.j)); if (e.G) { e.G.visible = e.vis; if (e.cap) e.cap.visible = !full; } sig += e.vis ? 1 : 0; }
+    for (const o of F.ops) o.g.visible = full || (mode === 'cut' && o.edges.some(([j, k]) => F.rooms[j].edges[k].vis)); return sig;
+  }
+  roomAt(x, y, i = this.cur) { return this.floors[i].rooms.find(R => inPoly(x, y, R.r.poly)); }
+  walkable(x, y) { const F = this.floors[this.cur]; return F.rooms.some(R => inPoly(x, y, R.r.poly)) || F.f.openings.some(o => sill(o) === 0 && !o.outside && inPoly(x, y, grow(o.quad, .25))); }
+  nearestEdge(x, y, R = this.roomAt(x, y)) { let best = null; if (R) for (const e of R.edges) { if (e.L < .25) continue; const px = x - e.b[0], py = y - e.b[1], s = px * e.t[0] + py * e.t[1], d = px * e.n[0] + py * e.n[1]; if (s < -.1 || s > e.L + .1 || d < -.05) continue; if (!best || d < best.d) best = { e, s, d }; } return best; }
+  /** A run of wall that is straight, as one long edge: start, end and length */
+  run(e) { const R = this.floors[e.i].rooms[e.j]; let lo = 0, hi = e.L; for (const q of R.edges) if (q.gid === e.gid) for (const p of [q.a, q.b]) { const dx = p[0] - e.b[0], dy = p[1] - e.b[1], s = dx * e.t[0] + dy * e.t[1], d = Math.abs(dx * e.n[0] + dy * e.n[1]); if (d < .06) { lo = Math.min(lo, s); hi = Math.max(hi, s); } } return { lo, hi }; }
+  hitWall(ray) { const F = this.floors[this.cur]; let best = null; for (const R of F.rooms) for (const e of R.edges) { if (!e.vis) continue; const nx = e.n[0], nz = -e.n[1], den = ray.direction.x * nx + ray.direction.z * nz; if (den > -1e-4) continue; const t = ((e.b[0] - ray.origin.x) * nx + (-e.b[1] - ray.origin.z) * nz) / den; if (t < 0 || (best && t > best.t)) continue; const p = ray.at(t, new THREE.Vector3()), s = (p.x - e.b[0]) * e.t[0] + (-p.z - e.b[1]) * e.t[1]; if (s < 0 || s > e.L || p.y < 0 || p.y > F.H) continue; best = { t, e, s, h: p.y, R }; } return best; }
+}
+const grow = (q, m) => { const cx = q.reduce((a, p) => a + p[0], 0) / 4, cy = q.reduce((a, p) => a + p[1], 0) / 4; return q.map(([x, y]) => { const l = Math.hypot(x - cx, y - cy); return [cx + (x - cx) * (1 + m / l), cy + (y - cy) * (1 + m / l)]; }); };

@@ -1,0 +1,23 @@
+{
+  "name": "furnish",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host --port 5180",
+    "build": "vite build",
+    "preview": "vite preview --host --port 5180",
+    "start": "vite build && ${PLAN_PYTHON:-$HOME/.local/share/house-plan-venv/bin/python} server.py 5180"
+  },
+  "dependencies": {
+    "three": "^0.188.0",
+    "vite": "^8.4.5"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "playwright-core": "^1.66.1"
+  }
+}
