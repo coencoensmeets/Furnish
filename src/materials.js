@@ -26,6 +26,7 @@ const K = {
   mirror: () => ({ color: '#e8ecec', roughness: .03, metalness: 1 }),
   glow: c => ({ color: '#000000', emissive: c, emissiveIntensity: 1.1 }),
   rug: () => ({ color: '#ffffff', roughness: 1, map: tex('rug.webp') }),
+  carnival: () => ({ color: '#ffffff', roughness: 1, map: tex('carnival-shag.webp') }),
 };
 export const glows = [];
 export function mat(kind, color = '#ffffff', extra) {
@@ -38,7 +39,7 @@ export function libMat(name, info) {
   const n = name.toLowerCase(), c = '#' + (info?.c || 'cccccc'), R = (kind, color = c, label) => ({ kind, color, label });
   if (/^art /.test(n)) { const f = n.match(/art (\w+)\.png/)[1]; return { kind: 'img', color: '#fff', extra: { img: f + '.webp', size: info.uv.map(v => 1 / v), r: .65 } }; }
   if (/duvet|strandlummer/.test(n)) return { kind: 'img', color: '#fff', extra: { img: 'duvet.webp', size: info.uv.map(v => 1 / v), r: .95 } };
-  if (/flatweave/.test(n)) return R('rug'); if (/zellige/.test(n)) return R('zellige', '#6e8f6a', 'Tiles'); if (/terracotta floor/.test(n)) return R('square', '#b5603a', 'Floor tiles');
+  if (/flatweave/.test(n)) return R('rug'); if (/carnival shag/.test(n)) return R('carnival'); if (/zellige/.test(n)) return R('zellige', '#6e8f6a', 'Tiles'); if (/terracotta floor/.test(n)) return R('square', '#b5603a', 'Floor tiles');
   if (/oak/.test(n)) return R('wood', '#b98252', 'Wood'); if (/walnut|stained|bentwood/.test(n)) return R('wood', '#6b4429', /veneer|solid|stained/.test(n) ? 'Wood' : undefined);
   if (/brass/.test(n)) return R('metal', '#b98d48', 'Metal'); if (/mirror/.test(n)) return R('mirror'); if (/bulb|^fire|led /.test(n)) return R('glow', /fire/.test(n) ? '#ff7a26' : '#ffc27a');
   if (/shade/.test(n)) return R('fabric', '#c98a5a', 'Shade');
